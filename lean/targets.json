@@ -16,7 +16,7 @@
         "en": {
           "statement": "Prove Shevelev's Conjecture 40.\n\n$$\\limsup_{n\\to\\infty}(R_n-L_n)=+\\infty.$$\n\nEquivalently, for every pair of natural numbers $H,N$, there is an index $n\\ge \\max\\{1,N\\}$ such that $L_n+H<R_n$.",
           "title": "Unbounded separation of Ramanujan and Labos primes",
-          "value": "The conjecture compares the first occurrence of a prime-count level with the threshold after which the count stays above that level. It asks for arbitrarily large separation at matching indices."
+          "value": "The conjecture compares the first occurrence of a prime-count level with the threshold after which the count stays at or above that level. It asks for arbitrarily large separation at matching indices."
         },
         "zh": {
           "statement": "证明舍韦列夫的猜想 40。\n\n$$\\limsup_{n\\to\\infty}(R_n-L_n)=+\\infty.$$\n\n等价地，对任意自然数 $H,N$，存在下标 $n\\ge\\max\\{1,N\\}$，使得 $L_n+H<R_n$。",
@@ -31,8 +31,8 @@
         "locator": "Section 11, Conjecture 40, page 14",
         "path": "README.md",
         "prior_credit": "Vladimir Shevelev posed the conjecture in the cited journal article.",
-        "revision": "585a9304707954202e67d3bdef62a612e3327b68",
-        "sha256": "3727e1710bfb0dc5647d4878eded91da15ef3af8dfc828b69282de88724b7e1b"
+        "revision": "6d57d7424175d729f66934d41940c8f0cdd5110c",
+        "sha256": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35"
       },
       "state": "preparing",
       "target_digest": "90e634bbf4c4e63d97a6335f7cdcacb8973e04b4f74304032c511e19b11759bf"
