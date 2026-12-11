@@ -24,6 +24,30 @@
           "value": "猜想比较一个素数计数水平的首次到达位置，以及计数从此维持在该水平或以上的阈值。它询问同一下标处的差能否任意大。"
         }
       },
+      "review": {
+        "boundary_cases": "The real tail includes its threshold and the interval counted excludes its lower endpoint. A witness remains positive at a zero tail start and must strictly exceed the height.",
+        "correspondence": {
+          "conclusion": "For any two natural bounds on the gap and the index respectively, some positive index at or above the second bound has a same-index gap strictly above the first.",
+          "correspondence": "Natural bounds are cofinal in real heights. A witness strictly above any height in every index tail is equivalent to a positive infinite limit superior.",
+          "definitions": "Journal Definition 1 gives the equivalent real tail threshold. Definition 3 gives the least positive integer attaining the specified count.",
+          "hypotheses": "The sequence indices are positive integers and the Ramanujan condition applies throughout the real tail from its threshold.",
+          "reviewer": "site-review-2bIP-FzRn5ZqsWJ5HSuueodE3H9qym8O7gsDtq_gc7Q",
+          "scope": "The target is Conjecture 40 as stated in section eleven and discussed in section four. Proposition 18 in section four treats the shifted index.",
+          "source_statement": "Shevelev’s journal Conjecture 40 states that the limit superior of the Ramanujan prime minus the Labos prime at matching indices is positive infinity."
+        },
+        "dependencies": "Mathlib supplies prime counting, natural floor, natural infimum and arithmetic. The fixed Trureturing theorem proves the frozen proposition.",
+        "domains": "Real inputs are used in the shared count, positive integers in the two candidate sets, and positive natural indices for the two sequences. The universal height and tail bounds are natural.",
+        "evidence": {
+          "audit_sha256": "68f8904638179047a84124519fd114f42c7ff147efc07d297406f2640cc35abd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0712082be1b52296fac2ebd34bd8945a23d09a4d3e68264f3d60d613d0adfe49"
+        },
+        "nonvacuity": "The fixed upstream Ramanujan and Labos nonemptiness lemmas justify both attained minima at every positive index.",
+        "preparer": "site-publication-6d57d7424175d729f66934d41940c8f0cdd5110c",
+        "reviewer": "site-review-2bIP-FzRn5ZqsWJ5HSuueodE3H9qym8O7gsDtq_gc7Q",
+        "source_sha256": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35",
+        "target_digest": "90e634bbf4c4e63d97a6335f7cdcacb8973e04b4f74304032c511e19b11759bf"
+      },
       "source": {
         "authors": [
           "Vladimir Shevelev"
@@ -34,7 +58,7 @@
         "revision": "6d57d7424175d729f66934d41940c8f0cdd5110c",
         "sha256": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90e634bbf4c4e63d97a6335f7cdcacb8973e04b4f74304032c511e19b11759bf"
     }
   }
