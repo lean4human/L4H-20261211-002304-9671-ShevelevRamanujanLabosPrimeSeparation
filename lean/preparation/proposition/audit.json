@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A prime that equals the half input is removed by the second count. When the input is negative both counts are zero.",
+      "clause": "prime-count",
+      "conclusion": "Subtracting the count through the half input leaves exactly the primes strictly above the half input and at most the full input.",
+      "definitions": "Inclusive prime counting at the natural floor preserves the primes at most each real endpoint, including at a nonintegral half endpoint.",
+      "dependencies": "Mathlib supplies natural floor and inclusive prime counting. The fixed upstream file records the nontruncation inequality for all real inputs.",
+      "hypotheses": "Every real input used by the Ramanujan predicate lies above a positive integer. Each Labos candidate is also positive.",
+      "nonvacuity": "On positive inputs the half input is at most the full input, so monotonicity makes the difference nonnegative. Both counts are zero at negative inputs.",
+      "quantifiers": "The count accepts a real input and applies at every real point at or above the threshold in Definition 1.",
+      "scope_and_credit": "This real count implements the prime counts in Shevelev’s Definitions 1 and 3 for the exact frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tail contains its starting point and the prime count is allowed to equal the chosen level at any point of the tail.",
+      "clause": "ramanujan-threshold",
+      "conclusion": "Shevelev establishes that this least threshold is the largest prime whose dyadic prime count equals the index in Definition 1.",
+      "definitions": "The natural infimum is the least candidate whose dyadic count stays at or above the chosen level throughout the real tail.",
+      "dependencies": "The threshold uses the shared real count and natural infimum. The fixed upstream theorem at line 224 establishes nonemptiness.",
+      "hypotheses": "The only condition on the sequence index is positivity. The implication restricts the real input to the inclusive tail of the candidate.",
+      "nonvacuity": "The fixed Ramanujan set is nonempty by eventual growth of the dyadic prime count. Natural infimum therefore gives an attained minimum.",
+      "quantifiers": "For each positive index, the candidate is a positive integer and its tail condition applies to all real inputs at or above it.",
+      "scope_and_credit": "The threshold characterization is Shevelev’s equivalence after Definition 1 on pages one and two of the journal paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer candidate is coerced to a real before halving, so the half endpoint for an odd candidate is correctly represented.",
+      "clause": "labos-occurrence",
+      "conclusion": "The definition requires exact equality at the minimum, which agrees with the first positive occurrence in Definition 3.",
+      "definitions": "The Labos prime is the minimum of positive integers whose dyadic prime count equals the index.",
+      "dependencies": "The definition reuses the same dyadic count as the Ramanujan definition. The upstream theorem at line 239 supplies nonemptiness.",
+      "hypotheses": "The witness index is positive and each integer candidate in the Labos defining set is required to be positive.",
+      "nonvacuity": "The fixed Labos set is nonempty for each positive index by eventual growth and attainment of every crossed positive level.",
+      "quantifiers": "For each positive index the set ranges over positive natural candidates and tests the count at the candidate itself.",
+      "scope_and_credit": "Shevelev credits Labos with introducing the sequence in 2003, states Definition 3 and poses the comparison conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tail starts of zero and one both require a positive witness index. A finite initial segment cannot meet every tail.",
+      "clause": "same-index-limsup",
+      "conclusion": "The Ramanujan prime minus the Labos prime at matching indices strictly exceeds any prescribed height somewhere in each tail.",
+      "definitions": "The two prime sequences are evaluated at the same positive index. Journal inequality five gives the nonnegativity of their difference.",
+      "dependencies": "Equivalence of the two formulations uses the positive integer index and the fact that natural heights are cofinal among real heights.",
+      "hypotheses": "The conjecture adds no restrictions on the height or tail start. All natural height bounds and tail starts are independently quantified.",
+      "nonvacuity": "The defining sets are nonempty at all positive indices by the cited upstream lemmas, so the assertion uses the actual prime sequences.",
+      "quantifiers": "A positive infinite limit superior means that for every height bound every index tail contains a witness above that bound.",
+      "scope_and_credit": "The paper states the same-index conjecture in sections four and eleven. Proposition 18 has the Ramanujan index shifted up by one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the difference and height fails the strict inequality. A zero height still requires positive separation.",
+      "clause": "strict-tail-witness",
+      "conclusion": "The strict comparison has the Ramanujan prime on the larger side, at the same index as the Labos prime.",
+      "definitions": "Adding the prescribed height to the Labos prime expresses that the ordinary difference, Ramanujan prime minus Labos prime, exceeds the height.",
+      "dependencies": "The fixed upstream theorem at line 273 uses matching count and minimum definitions and exactly these quantifiers and inequality.",
+      "hypotheses": "Both bounds independently admit zero. The witness must obey both the tail condition and the positive index condition.",
+      "nonvacuity": "Both minima exist at the positive witness by the fixed nonemptiness lemmas. Universal tail starts require arbitrarily late witnesses.",
+      "quantifiers": "Lean quantifies over two arbitrary natural bounds, then produces a natural index at least the tail start and at least one.",
+      "scope_and_credit": "The proposition is Shevelev’s Conjecture 40 in the proof direction. The fixed Trureturing theorem supplies the corresponding complete proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0712082be1b52296fac2ebd34bd8945a23d09a4d3e68264f3d60d613d0adfe49",
+  "repository": "lean4human/L4H-20261211-002304-9671-ShevelevRamanujanLabosPrimeSeparation",
+  "reviewer_operation": "site-review-2bIP-FzRn5ZqsWJ5HSuueodE3H9qym8O7gsDtq_gc7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Vladimir Shevelev states Conjecture 40 in Section 11 on printed page 14 and identifies the same open statement in Section 4 on page 5. The frozen manuscript gives the complete same-index limit superior and its strict tail formulation. The five anchored clauses cover inclusive prime counting, the real tail threshold from Definition 1, the first positive occurrence from Definition 3, the same-index limit superior, and a strict witness required for every height and every tail. Trureturing Theorem 1.23 proves exactly that tail assertion with these definitions.",
+  "source_digest": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35",
+  "target_id": "proposition"
+}
