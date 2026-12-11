@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real $x$, let $\\pi(x)$ count the primes at most $x$.",
+      "id": "prime-count",
+      "lean_fragment": "  let count (x : ℝ) : ℕ :=\n    Nat.primeCounting (Nat.floor x) - Nat.primeCounting (Nat.floor (x / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, the Ramanujan prime $R_n$ is the largest prime $p$ with $\\pi(p)-\\pi(p/2)=n$. Equivalently, it is the least positive integer $m$ such that $\\pi(x)-\\pi(x/2)\\ge n$ for every real $x\\ge m$.",
+      "id": "ramanujan-threshold",
+      "lean_fragment": "  let ramanujanPrime (n : ℕ) : ℕ :=\n    sInf {m : ℕ | 0 < m ∧ ∀ x : ℝ, (m : ℝ) ≤ x → n ≤ count x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Labos prime $L_n$ is the least positive integer $m$ with $\\pi(m)-\\pi(m/2)=n$.",
+      "id": "labos-occurrence",
+      "lean_fragment": "  let labosPrime (n : ℕ) : ℕ :=\n    sInf {m : ℕ | 0 < m ∧ count (m : ℝ) = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Shevelev's Conjecture 40.\n\n$$\\limsup_{n\\to\\infty}(R_n-L_n)=+\\infty.$$",
+      "id": "same-index-limsup",
+      "lean_fragment": "∀ H N : ℕ, ∃ n ≥ N, 1 ≤ n ∧ labosPrime n + H < ramanujanPrime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every pair of natural numbers $H,N$, there is an index $n\\ge \\max\\{1,N\\}$ such that $L_n+H<R_n$.",
+      "id": "strict-tail-witness",
+      "lean_fragment": "∀ H N : ℕ, ∃ n ≥ N, 1 ≤ n ∧ labosPrime n + H < ramanujanPrime n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d57d7424175d729f66934d41940c8f0cdd5110c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for a positive index in every tail where the Ramanujan prime exceeds the Labos prime at the same index by more than any prescribed height.",
+      "credit": "Vladimir Shevelev posed Conjecture 40 in the cited 2012 journal article and credited Labos with introducing the Labos prime sequence. Trureturing supplied the later Lean proof cited here.",
+      "motivation": "Compare the first positive integer at which the count of primes greater than half the input and at most the input reaches a given level with the least threshold from which that count always stays at or above the level.",
+      "statement": "Prove Shevelev's Conjecture 40.\n\n$$\\limsup_{n\\to\\infty}(R_n-L_n)=+\\infty.$$\n\nEquivalently, for every pair of natural numbers $H,N$, there is an index $n\\ge \\max\\{1,N\\}$ such that $L_n+H<R_n$.",
+      "title": "Unbounded separation of Ramanujan and Labos primes"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求在任意下标尾部存在一个正下标，使同下标的拉马努金素数减去拉博斯素数严格超过任意指定的界。",
+      "credit": "弗拉基米尔·舍韦列夫在所引二〇一二年期刊论文中提出猜想四十，并注明拉博斯引入了相应的素数列。此处引用的后续 Lean 证明由 Trureturing 给出。",
+      "motivation": "将大于输入一半且不超过输入的素数个数作为计数，比较它首次在正整数处达到指定水平的位置，以及从此始终维持在该水平或以上的最小阈值。",
+      "statement": "证明舍韦列夫的猜想 40。\n\n$$\\limsup_{n\\to\\infty}(R_n-L_n)=+\\infty.$$\n\n等价地，对任意自然数 $H,N$，存在下标 $n\\ge\\max\\{1,N\\}$，使得 $L_n+H<R_n$。",
+      "title": "拉马努金素数与拉博斯素数的同下标差无上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-002304-9671-ShevelevRamanujanLabosPrimeSeparation",
+  "review_scope": {
+    "boundary_cases": "The real tail includes its threshold and the interval counted excludes its lower endpoint. A witness remains positive at a zero tail start and must strictly exceed the height.",
+    "correspondence": {
+      "conclusion": "For any two natural bounds on the gap and the index respectively, some positive index at or above the second bound has a same-index gap strictly above the first.",
+      "correspondence": "Natural bounds are cofinal in real heights. A witness strictly above any height in every index tail is equivalent to a positive infinite limit superior.",
+      "definitions": "Journal Definition 1 gives the equivalent real tail threshold. Definition 3 gives the least positive integer attaining the specified count.",
+      "hypotheses": "The sequence indices are positive integers and the Ramanujan condition applies throughout the real tail from its threshold.",
+      "reviewer": "site-review-2bIP-FzRn5ZqsWJ5HSuueodE3H9qym8O7gsDtq_gc7Q",
+      "scope": "The target is Conjecture 40 as stated in section eleven and discussed in section four. Proposition 18 in section four treats the shifted index.",
+      "source_statement": "Shevelev’s journal Conjecture 40 states that the limit superior of the Ramanujan prime minus the Labos prime at matching indices is positive infinity."
+    },
+    "dependencies": "Mathlib supplies prime counting, natural floor, natural infimum and arithmetic. The fixed Trureturing theorem proves the frozen proposition.",
+    "domains": "Real inputs are used in the shared count, positive integers in the two candidate sets, and positive natural indices for the two sequences. The universal height and tail bounds are natural.",
+    "nonvacuity": "The fixed upstream Ramanujan and Labos nonemptiness lemmas justify both attained minima at every positive index.",
+    "preparer": "site-publication-6d57d7424175d729f66934d41940c8f0cdd5110c",
+    "reviewer": "site-review-2bIP-FzRn5ZqsWJ5HSuueodE3H9qym8O7gsDtq_gc7Q",
+    "source_sha256": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35",
+    "target_digest": "90e634bbf4c4e63d97a6335f7cdcacb8973e04b4f74304032c511e19b11759bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Shevelev"
+    ],
+    "locator": "Section 11, Conjecture 40, page 14",
+    "path": "README.md",
+    "prior_credit": "Vladimir Shevelev posed the conjecture in the cited journal article.",
+    "revision": "6d57d7424175d729f66934d41940c8f0cdd5110c",
+    "sha256": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35"
+  },
+  "source_digest": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35",
+  "sources": {
+    "README.md": {
+      "sha256": "75d909d64aee28cae94d5f8ba9b2e3bc6804dc77cffea06914efc27bb34c2f35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count (x : ℝ) : ℕ :=\n    Nat.primeCounting (Nat.floor x) - Nat.primeCounting (Nat.floor (x / 2))\n  let ramanujanPrime (n : ℕ) : ℕ :=\n    sInf {m : ℕ | 0 < m ∧ ∀ x : ℝ, (m : ℝ) ≤ x → n ≤ count x}\n  let labosPrime (n : ℕ) : ℕ :=\n    sInf {m : ℕ | 0 < m ∧ count (m : ℝ) = n}\n  ∀ H N : ℕ, ∃ n ≥ N, 1 ≤ n ∧ labosPrime n + H < ramanujanPrime n\n",
+    "state": "preparing",
+    "target_digest": "90e634bbf4c4e63d97a6335f7cdcacb8973e04b4f74304032c511e19b11759bf"
+  },
+  "target_id": "proposition"
+}
